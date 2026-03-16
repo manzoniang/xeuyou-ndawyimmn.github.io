@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plateforme – XEUYOU NDAW-YI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#1B6B3A;--vert-clair:#2E9B58;--or:#F5A623;--or-clair:#FFD080;--texte:#1A1A2E;--gris:#6B7280;--gris-clair:#F3F4F6;--blanc:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--texte);background:#F8FAF9;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:white;border-bottom:2px solid var(--or);padding:0 2%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:var(--vert);text-decoration:none;}
+.logo span{color:var(--or);}
+.topbar-right{display:flex;align-items:center;gap:1rem;}
+.user-badge{background:var(--gris-clair);padding:.4rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--texte);}
+.btn-sm{padding:.45rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-green{background:var(--vert);color:white;}
+.btn-green:hover{background:var(--vert-clair);}
+.btn-red{background:#C0392B;color:white;}
+.btn-red:hover{background:#E74C3C;}
+.btn-or{background:var(--or);color:var(--texte);}
+.btn-or:hover{background:var(--or-clair);}
+
+/* LAYOUT */
+.app-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px);}
+.sidebar{background:white;border-right:1px solid #E5E7EB;padding:1.5rem 1rem;}
+.sidebar-title{font-size:.72rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem;padding-left:.5rem;}
+.nav-item{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:10px;cursor:pointer;margin-bottom:.3rem;transition:all .2s;font-size:.9rem;font-weight:500;color:var(--texte);border:none;background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif;}
+.nav-item:hover{background:var(--gris-clair);}
+.nav-item.active{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);color:var(--vert);font-weight:700;}
+.nav-item .icon{font-size:1.1rem;}
+.notif-badge{background:var(--or);color:var(--texte);font-size:.7rem;font-weight:700;padding:.1rem .45rem;border-radius:50px;margin-left:auto;}
+
+/* MAIN */
+.main-content{padding:2rem;overflow-y:auto;}
+.page{display:none;}
+.page.active{display:block;}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.page-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--texte);}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;}
+.card{background:white;border-radius:16px;padding:1.5rem;border:1px solid #E5E7EB;transition:all .3s;position:relative;}
+.card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08);border-color:var(--vert-clair);transform:translateY(-2px);}
+.card-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
+.avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.avatar.t{background:linear-gradient(135deg,#E8F5E9,#A5D6A7);}
+.avatar.e{background:linear-gradient(135deg,#FFF3E0,#FFCC80);}
+.card-name{font-weight:700;font-size:1rem;color:var(--texte);}
+.card-role{font-size:.78rem;color:var(--gris);margin-top:.1rem;}
+.badge-secteur{display:inline-block;background:var(--gris-clair);padding:.2rem .7rem;border-radius:50px;font-size:.75rem;font-weight:600;color:var(--vert);margin-bottom:.7rem;}
+.card-info{font-size:.85rem;color:var(--gris);line-height:1.6;margin-bottom:1rem;}
+.card-footer{display:flex;gap:.6rem;flex-wrap:wrap;}
+.card-btn{padding:.4rem .9rem;border-radius:50px;font-size:.8rem;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.card-btn.primary{background:var(--vert);color:white;}
+.card-btn.primary:hover{background:var(--vert-clair);}
+.card-btn.secondary{background:var(--gris-clair);color:var(--texte);}
+.card-btn.secondary:hover{background:#E5E7EB;}
+.card-btn.gold{background:var(--or);color:var(--texte);}
+.region-tag{font-size:.75rem;color:var(--gris);display:flex;align-items:center;gap:.3rem;}
+
+/* FILTERS */
+.filters{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.filter-select{padding:.5rem 1rem;border-radius:50px;border:1px solid #E5E7EB;background:white;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--texte);cursor:pointer;outline:none;transition:border .2s;}
+.filter-select:focus{border-color:var(--vert);}
+.search-input{padding:.5rem 1rem;border-radius:50px;border:1px solid #E5E7EB;background:white;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--texte);outline:none;min-width:200px;transition:border .2s;}
+.search-input:focus{border-color:var(--vert);}
+
+/* OFFRES */
+.offre-card{background:white;border-radius:16px;padding:1.5rem;border:1px solid #E5E7EB;margin-bottom:1rem;transition:all .3s;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;}
+.offre-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.06);border-color:var(--or);}
+.offre-title{font-weight:700;font-size:1rem;margin-bottom:.4rem;}
+.offre-meta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.offre-tag{font-size:.76rem;padding:.2rem .7rem;border-radius:50px;font-weight:600;}
+.offre-tag.secteur{background:#E8F5E9;color:var(--vert);}
+.offre-tag.region{background:#FFF3E0;color:#E67E22;}
+.offre-tag.date{background:var(--gris-clair);color:var(--gris);}
+.offre-desc{font-size:.85rem;color:var(--gris);line-height:1.6;}
+.offre-actions{display:flex;flex-direction:column;gap:.5rem;align-items:flex-end;}
+
+/* MODAL OFFRE */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:white;border-radius:20px;padding:2rem;width:90%;max-width:480px;max-height:85vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--gris-clair);border:none;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1.5rem;color:var(--vert);}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.82rem;font-weight:600;color:var(--texte);margin-bottom:.35rem;}
+.fg input,.fg select,.fg textarea{width:100%;padding:.7rem 1rem;border-radius:10px;border:1px solid #E5E7EB;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .2s;color:var(--texte);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--vert);}
+.fg textarea{resize:vertical;min-height:80px;}
+
+/* CHAT */
+.chat-layout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 64px - 4rem);border-radius:16px;overflow:hidden;border:1px solid #E5E7EB;}
+.chat-list{background:white;border-right:1px solid #E5E7EB;overflow-y:auto;}
+.chat-list-header{padding:1.2rem;border-bottom:1px solid #E5E7EB;font-weight:700;font-size:.95rem;}
+.chat-item{padding:1rem;border-bottom:1px solid #F3F4F6;cursor:pointer;transition:background .2s;display:flex;align-items:center;gap:.8rem;}
+.chat-item:hover,.chat-item.active{background:#F0FBF4;}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#E8F5E9,#A5D6A7);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.chat-item-name{font-weight:600;font-size:.88rem;}
+.chat-item-preview{font-size:.78rem;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;}
+.chat-unread{background:var(--vert);color:white;border-radius:50%;width:18px;height:18px;font-size:.68rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-left:auto;flex-shrink:0;}
+.chat-window{display:flex;flex-direction:column;background:#F8FAF9;}
+.chat-top{background:white;border-bottom:1px solid #E5E7EB;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+.chat-top-name{font-weight:700;}
+.chat-top-role{font-size:.78rem;color:var(--gris);}
+.chat-messages{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:.8rem;}
+.msg{max-width:70%;padding:.7rem 1rem;border-radius:16px;font-size:.88rem;line-height:1.6;}
+.msg.mine{background:var(--vert);color:white;align-self:flex-end;border-bottom-right-radius:4px;}
+.msg.theirs{background:white;color:var(--texte);align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.msg-time{font-size:.68rem;opacity:.65;margin-top:.3rem;text-align:right;}
+.chat-input-bar{background:white;border-top:1px solid #E5E7EB;padding:1rem 1.5rem;display:flex;gap:.8rem;align-items:center;}
+.chat-input{flex:1;padding:.7rem 1rem;border-radius:50px;border:1px solid #E5E7EB;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .2s;}
+.chat-input:focus{border-color:var(--vert);}
+.send-btn{background:var(--vert);color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.send-btn:hover{background:var(--vert-clair);}
+
+/* PROFIL */
+.profil-card{background:white;border-radius:20px;padding:2rem;max-width:600px;border:1px solid #E5E7EB;}
+.profil-header{display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;}
+.profil-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1B6B3A,#2E9B58);display:flex;align-items:center;justify-content:center;font-size:2rem;color:white;}
+.profil-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+.profil-role{font-size:.88rem;color:var(--gris);margin-top:.2rem;}
+.profil-field{display:grid;grid-template-columns:140px 1fr;gap:.5rem;padding:.7rem 0;border-bottom:1px solid #F3F4F6;align-items:center;}
+.profil-label{font-size:.82rem;font-weight:600;color:var(--gris);}
+.profil-value{font-size:.9rem;color:var(--texte);}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--gris);}
+.empty-icon{font-size:3rem;margin-bottom:1rem;}
+.empty-title{font-weight:700;font-size:1.1rem;margin-bottom:.5rem;}
+.empty-sub{font-size:.88rem;line-height:1.6;}
+
+/* LOADING */
+.loading{text-align:center;padding:3rem;color:var(--gris);}
+.spinner{width:36px;height:36px;border:3px solid #E5E7EB;border-top-color:var(--vert);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ALERT */
+.alert{padding:.8rem 1.2rem;border-radius:10px;font-size:.85rem;margin-bottom:1rem;display:none;}
+.alert.success{background:#E8F5E9;color:var(--vert);border:1px solid #A5D6A7;}
+.alert.error{background:#FFEBEE;color:#C62828;border:1px solid #EF9A9A;}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#1A1A2E;color:white;padding:.8rem 1.5rem;border-radius:12px;font-size:.88rem;font-weight:500;z-index:999;transform:translateY(100px);opacity:0;transition:all .3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:900px){
+  .app-layout{grid-template-columns:1fr;}
+  .sidebar{display:flex;flex-wrap:wrap;gap:.3rem;padding:.8rem;border-right:none;border-bottom:1px solid #E5E7EB;}
+  .sidebar-title{display:none;}
+  .nav-item{width:auto;padding:.5rem .9rem;font-size:.82rem;}
+  .chat-layout{grid-template-columns:1fr;height:auto;}
+  .chat-list{max-height:200px;}
+}
+@media(max-width:600px){
+  .main-content{padding:1rem;}
+  .cards-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="index.html" class="logo">XEUYOU <span>NDAW-YI</span></a>
+  <div class="topbar-right">
+    <span class="user-badge" id="user-badge">Chargement...</span>
+    <button class="btn-sm btn-red" onclick="logout()">Déconnexion</button>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Navigation</div>
+    <button class="nav-item active" onclick="showPage('travailleurs')" id="nav-travailleurs"><span class="icon">👷</span>Travailleurs</button>
+    <button class="nav-item" onclick="showPage('offres')" id="nav-offres"><span class="icon">📋</span>Offres d'emploi</button>
+    <button class="nav-item" onclick="showPage('chat')" id="nav-chat"><span class="icon">💬</span>Messages <span class="notif-badge" id="chat-badge" style="display:none;">!</span></button>
+    <button class="nav-item" onclick="showPage('profil')" id="nav-profil"><span class="icon">👤</span>Mon Profil</button>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- PAGE TRAVAILLEURS -->
+    <div class="page active" id="page-travailleurs">
+      <div class="page-header">
+        <h1 class="page-title">👷 Travailleurs disponibles</h1>
+      </div>
+      <div class="filters">
+        <input class="search-input" id="search-t" placeholder="🔍 Rechercher un profil..." oninput="filterTravailleurs()">
+        <select class="filter-select" id="filter-competence" onchange="filterTravailleurs()">
+          <option value="">Toutes les compétences</option>
+          <option>Maçon / Bâtiment</option><option>Électricien</option><option>Plombier</option>
+          <option>Charpentier</option><option>Chauffeur</option><option>Cuisinier / Restauration</option>
+          <option>Ouvrier agricole</option><option>Ménage / Nettoyage</option><option>Garde d'enfants / Baby-sitter</option>
+        </select>
+        <select class="filter-select" id="filter-region-t" onchange="filterTravailleurs()">
+          <option value="">Toutes les régions</option>
+          <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option>
+          <option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option>
+        </select>
+      </div>
+      <div class="loading" id="loading-t"><div class="spinner"></div>Chargement des profils...</div>
+      <div class="cards-grid" id="travailleurs-grid"></div>
+      <div class="empty-state" id="empty-t" style="display:none;"><div class="empty-icon">👤</div><div class="empty-title">Aucun travailleur trouvé</div><div class="empty-sub">Essayez de modifier vos filtres.</div></div>
+    </div>
+
+    <!-- PAGE OFFRES -->
+    <div class="page" id="page-offres">
+      <div class="page-header">
+        <h1 class="page-title">📋 Offres d'emploi</h1>
+        <button class="btn-sm btn-green" onclick="openOffreModal()" id="btn-publier" style="display:none;">+ Publier une offre</button>
+      </div>
+      <div class="filters">
+        <select class="filter-select" id="filter-secteur-o" onchange="filterOffres()">
+          <option value="">Tous les secteurs</option>
+          <option>BTP / Construction</option><option>Agriculture / Élevage</option><option>Restauration / Hôtellerie</option>
+          <option>Transport / Logistique</option><option>Services à domicile</option>
+        </select>
+        <select class="filter-select" id="filter-region-o" onchange="filterOffres()">
+          <option value="">Toutes les régions</option>
+          <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option>
+          <option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option>
+        </select>
+      </div>
+      <div class="alert" id="alert-offre"></div>
+      <div class="loading" id="loading-o"><div class="spinner"></div>Chargement des offres...</div>
+      <div id="offres-list"></div>
+      <div class="empty-state" id="empty-o" style="display:none;"><div class="empty-icon">📋</div><div class="empty-title">Aucune offre disponible</div><div class="empty-sub">Les employeurs n'ont pas encore publié d'offres.</div></div>
+    </div>
+
+    <!-- PAGE CHAT -->
+    <div class="page" id="page-chat">
+      <div class="page-header"><h1 class="page-title">💬 Messages</h1></div>
+      <div class="chat-layout">
+        <div class="chat-list">
+          <div class="chat-list-header">Conversations</div>
+          <div id="conversations-list">
+            <div class="loading" style="padding:2rem;"><div class="spinner"></div></div>
+          </div>
+        </div>
+        <div class="chat-window" id="chat-window">
+          <div class="empty-state" style="margin:auto;"><div class="empty-icon">💬</div><div class="empty-title">Sélectionnez une conversation</div><div class="empty-sub">Ou contactez un travailleur depuis sa fiche profil.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE PROFIL -->
+    <div class="page" id="page-profil">
+      <div class="page-header"><h1 class="page-title">👤 Mon Profil</h1></div>
+      <div class="loading" id="loading-p"><div class="spinner"></div>Chargement...</div>
+      <div id="profil-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- MODAL PUBLIER OFFRE -->
+<div class="modal-bg" id="modal-offre" onclick="closeOffreModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOffreModal()">✕</button>
+    <h3>📋 Publier une offre d'emploi</h3>
+    <div class="fg"><label>Titre de l'offre</label><input id="o-titre" placeholder="Ex: Maçon expérimenté recherché"></div>
+    <div class="fg"><label>Secteur</label>
+      <select id="o-secteur">
+        <option value="">Sélectionner...</option>
+        <option>BTP / Construction</option><option>Agriculture / Élevage</option><option>Restauration / Hôtellerie</option>
+        <option>Transport / Logistique</option><option>Services à domicile</option><option>Nettoyage / Entretien</option>
+      </select>
+    </div>
+    <div class="fg"><label>Région</label>
+      <select id="o-region">
+        <option value="">Sélectionner...</option>
+        <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option>
+        <option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option>
+      </select>
+    </div>
+    <div class="fg"><label>Description du poste</label><textarea id="o-desc" placeholder="Décrivez les responsabilités, le profil recherché..."></textarea></div>
+    <div class="fg"><label>Téléphone de contact</label><input id="o-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+    <button class="btn-sm btn-green" style="width:100%;padding:.8rem;font-size:.95rem;border-radius:12px;" onclick="publierOffre()">Publier l'offre →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc, doc, getDoc, query, where, orderBy, onSnapshot, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ⚠️ REMPLACEZ PAR VOTRE CONFIG FIREBASE
+const firebaseConfig = {
+  apiKey: "VOTRE_API_KEY",
+  authDomain: "VOTRE_PROJECT.firebaseapp.com",
+  projectId: "VOTRE_PROJECT_ID",
+  storageBucket: "VOTRE_PROJECT.appspot.com",
+  messagingSenderId: "VOTRE_SENDER_ID",
+  appId: "VOTRE_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let currentUserData = null;
+let allTravailleurs = [];
+let allOffres = [];
+let currentChatId = null;
+
+function toast(msg, dur=3000){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),dur); }
+
+onAuthStateChanged(auth, async user => {
+  if(!user){ window.location.href='index.html'; return; }
+  currentUser = user;
+  const snap = await getDoc(doc(db,'users',user.uid));
+  if(snap.exists()){ currentUserData = snap.data(); }
+  document.getElementById('user-badge').textContent = (currentUserData?.prenom || currentUserData?.nom || user.email) + ' · ' + (currentUserData?.role||'');
+  if(currentUserData?.role==='employeur'){
+    document.getElementById('btn-publier').style.display='inline-flex';
+  }
+  loadTravailleurs();
+  loadOffres();
+  loadConversations();
+  loadProfil();
+});
+
+// ── TRAVAILLEURS ──
+async function loadTravailleurs(){
+  document.getElementById('loading-t').style.display='block';
+  const snap = await getDocs(query(collection(db,'users'), where('role','==','travailleur')));
+  allTravailleurs = snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderTravailleurs(allTravailleurs);
+  document.getElementById('loading-t').style.display='none';
+}
+
+function renderTravailleurs(list){
+  const grid = document.getElementById('travailleurs-grid');
+  const empty = document.getElementById('empty-t');
+  if(!list.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = list.map(u=>`
+    <div class="card">
+      <div class="card-header">
+        <div class="avatar t">👷</div>
+        <div>
+          <div class="card-name">${u.prenom||''} ${u.nom||''}</div>
+          <div class="card-role">${u.competence||'Travailleur'}</div>
+        </div>
+      </div>
+      <div class="badge-secteur">📍 ${u.region||'Région non renseignée'}</div>
+      <div class="card-info">${u.description||'Profil disponible sur la plateforme.'}</div>
+      <div class="card-footer">
+        <button class="card-btn primary" onclick="startChat('${u.id}','${(u.prenom||'')+' '+(u.nom||'')}','travailleur')">💬 Contacter</button>
+        <button class="card-btn secondary" onclick="voirProfil('${u.id}')">👁 Voir profil</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.filterTravailleurs = function(){
+  const s=document.getElementById('search-t').value.toLowerCase();
+  const c=document.getElementById('filter-competence').value;
+  const r=document.getElementById('filter-region-t').value;
+  const filtered = allTravailleurs.filter(u=>{
+    const name=(u.prenom+' '+u.nom+' '+u.competence).toLowerCase();
+    return(!s||name.includes(s))&&(!c||u.competence===c)&&(!r||u.region===r);
+  });
+  renderTravailleurs(filtered);
+};
+
+// ── OFFRES ──
+async function loadOffres(){
+  document.getElementById('loading-o').style.display='block';
+  const snap = await getDocs(collection(db,'offres'));
+  allOffres = snap.docs.map(d=>({id:d.id,...d.data()}));
+  allOffres.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  renderOffres(allOffres);
+  document.getElementById('loading-o').style.display='none';
+}
+
+function renderOffres(list){
+  const el = document.getElementById('offres-list');
+  const empty = document.getElementById('empty-o');
+  if(!list.length){ el.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  el.innerHTML = list.map(o=>`
+    <div class="offre-card">
+      <div>
+        <div class="offre-title">${o.titre||'Offre d\'emploi'}</div>
+        <div class="offre-meta">
+          <span class="offre-tag secteur">🏗 ${o.secteur||''}</span>
+          <span class="offre-tag region">📍 ${o.region||''}</span>
+          <span class="offre-tag date">📅 ${o.createdAt ? new Date(o.createdAt.seconds*1000).toLocaleDateString('fr-FR') : 'Récemment'}</span>
+        </div>
+        <div class="offre-desc">${o.description||''}</div>
+        ${o.tel?`<div style="margin-top:.6rem;font-size:.82rem;color:var(--gris);">📞 ${o.tel}</div>`:''}
+      </div>
+      <div class="offre-actions">
+        ${currentUserData?.role==='travailleur'
+          ? `<button class="card-btn gold" onclick="postuler('${o.id}','${o.employeurId||''}','${o.nom||'Employeur'}')">⚡ Postuler</button>`
+          : (o.employeurId===currentUser?.uid ? `<span style="font-size:.78rem;color:var(--vert);font-weight:600;">✅ Votre offre</span>` : '')
+        }
+      </div>
+    </div>
+  `).join('');
+}
+
+window.filterOffres = function(){
+  const s=document.getElementById('filter-secteur-o').value;
+  const r=document.getElementById('filter-region-o').value;
+  const filtered=allOffres.filter(o=>(!s||o.secteur===s)&&(!r||o.region===r));
+  renderOffres(filtered);
+};
+
+window.publierOffre = async function(){
+  const titre=document.getElementById('o-titre').value.trim();
+  const secteur=document.getElementById('o-secteur').value;
+  const region=document.getElementById('o-region').value;
+  const description=document.getElementById('o-desc').value.trim();
+  const tel=document.getElementById('o-tel').value.trim();
+  if(!titre||!secteur||!region){ toast('⚠️ Remplissez tous les champs obligatoires'); return; }
+  try{
+    await addDoc(collection(db,'offres'),{
+      titre,secteur,region,description,tel,
+      employeurId:currentUser.uid,
+      nom:currentUserData?.nom||'',
+      createdAt:serverTimestamp()
+    });
+    toast('✅ Offre publiée avec succès !');
+    closeOffreModal();
+    loadOffres();
+    ['o-titre','o-desc','o-tel'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('o-secteur').value='';
+    document.getElementById('o-region').value='';
+  } catch(e){ toast('❌ Erreur : '+e.message); }
+};
+
+window.postuler = async function(offreId, employeurId, nomEmployeur){
+  if(!employeurId){ toast('⚠️ Impossible de contacter cet employeur'); return; }
+  toast('✅ Candidature envoyée ! Redirection vers le chat...');
+  setTimeout(()=>{ startChat(employeurId, nomEmployeur, 'employeur'); showPage('chat'); },1000);
+};
+
+// ── CHAT ──
+function loadConversations(){
+  const q = query(collection(db,'conversations'), where('participants','array-contains', currentUser.uid));
+  onSnapshot(q, async snap=>{
+    const convs = snap.docs.map(d=>({id:d.id,...d.data()}));
+    const el = document.getElementById('conversations-list');
+    if(!convs.length){ el.innerHTML='<div style="padding:1.5rem;text-align:center;color:var(--gris);font-size:.85rem;">Aucune conversation</div>'; return; }
+    let html='';
+    for(const c of convs){
+      const otherId = c.participants.find(p=>p!==currentUser.uid);
+      const otherSnap = await getDoc(doc(db,'users',otherId));
+      const other = otherSnap.exists()?otherSnap.data():{};
+      const name = other.prenom?(other.prenom+' '+(other.nom||'')):(other.nom||'Utilisateur');
+      html+=`<div class="chat-item" onclick="openConversation('${c.id}','${name}','${other.role||''}')" id="conv-${c.id}">
+        <div class="chat-avatar">${other.role==='travailleur'?'👷':'🏢'}</div>
+        <div><div class="chat-item-name">${name}</div><div class="chat-item-preview">${c.lastMessage||'Démarrer la conversation'}</div></div>
+      </div>`;
+    }
+    el.innerHTML=html;
+  });
+}
+
+window.startChat = async function(otherId, otherName, otherRole){
+  // Check existing conversation
+  const q = query(collection(db,'conversations'), where('participants','array-contains', currentUser.uid));
+  const snap = await getDocs(q);
+  let convId = null;
+  snap.docs.forEach(d=>{ if(d.data().participants.includes(otherId)) convId=d.id; });
+  if(!convId){
+    const ref = await addDoc(collection(db,'conversations'),{
+      participants:[currentUser.uid, otherId],
+      lastMessage:'', updatedAt:serverTimestamp()
+    });
+    convId=ref.id;
+  }
+  showPage('chat');
+  openConversation(convId, otherName, otherRole);
+};
+
+window.openConversation = function(convId, name, role){
+  currentChatId=convId;
+  document.querySelectorAll('.chat-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('conv-'+convId);
+  if(el) el.classList.add('active');
+  const win=document.getElementById('chat-window');
+  win.innerHTML=`
+    <div class="chat-top">
+      <div class="chat-avatar">${role==='travailleur'?'👷':'🏢'}</div>
+      <div><div class="chat-top-name">${name}</div><div class="chat-top-role">${role==='travailleur'?'Travailleur':'Employeur'}</div></div>
+    </div>
+    <div class="chat-messages" id="messages-${convId}"></div>
+    <div class="chat-input-bar">
+      <input class="chat-input" id="chat-input" placeholder="Écrivez votre message..." onkeydown="if(event.key==='Enter')sendMessage('${convId}')">
+      <button class="send-btn" onclick="sendMessage('${convId}')">➤</button>
+    </div>`;
+  // Listen to messages
+  const msgsQ = query(collection(db,'conversations',convId,'messages'), orderBy('createdAt'));
+  onSnapshot(msgsQ, snap=>{
+    const container=document.getElementById('messages-'+convId);
+    if(!container) return;
+    container.innerHTML=snap.docs.map(d=>{
+      const m=d.data();
+      const mine=m.senderId===currentUser.uid;
+      const t=m.createdAt?new Date(m.createdAt.seconds*1000).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+      return `<div class="msg ${mine?'mine':'theirs'}">${m.text}<div class="msg-time">${t}</div></div>`;
+    }).join('');
+    container.scrollTop=container.scrollHeight;
+  });
+};
+
+window.sendMessage = async function(convId){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text) return;
+  input.value='';
+  await addDoc(collection(db,'conversations',convId,'messages'),{
+    text, senderId:currentUser.uid, createdAt:serverTimestamp()
+  });
+  await updateDoc(doc(db,'conversations',convId),{ lastMessage:text, updatedAt:serverTimestamp() });
+};
+
+// ── PROFIL ──
+async function loadProfil(){
+  document.getElementById('loading-p').style.display='block';
+  const snap = await getDoc(doc(db,'users',currentUser.uid));
+  const data = snap.exists()?snap.data():{};
+  document.getElementById('loading-p').style.display='none';
+  const content=document.getElementById('profil-content');
+  const fields = data.role==='travailleur'
+    ? [['Prénom',data.prenom||'-'],['Nom',data.nom||'-'],['Email',data.email||'-'],['Téléphone',data.tel||'-'],['Compétence',data.competence||'-'],['Région',data.region||'-'],['Description',data.description||'-']]
+    : [['Entreprise',data.nom||'-'],['Email',data.email||'-'],['Téléphone',data.tel||'-'],['Secteur',data.secteur||'-'],['Région',data.region||'-']];
+  content.innerHTML=`
+    <div class="profil-card">
+      <div class="profil-header">
+        <div class="profil-avatar">${data.role==='travailleur'?'👷':'🏢'}</div>
+        <div>
+          <div class="profil-name">${data.prenom?data.prenom+' '+data.nom:data.nom||'Utilisateur'}</div>
+          <div class="profil-role">${data.role==='travailleur'?'Travailleur qualifié':'Employeur'} · ${data.region||''}</div>
+        </div>
+      </div>
+      ${fields.map(([l,v])=>`<div class="profil-field"><span class="profil-label">${l}</span><span class="profil-value">${v}</span></div>`).join('')}
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #F3F4F6;font-size:.82rem;color:var(--gris);">UID : ${currentUser.uid}</div>
+    </div>`;
+}
+
+window.voirProfil = async function(uid){
+  const snap = await getDoc(doc(db,'users',uid));
+  if(!snap.exists()){ toast('Profil introuvable'); return; }
+  const d=snap.data();
+  toast(`👷 ${d.prenom||''} ${d.nom||''} · ${d.competence||''} · ${d.region||''}`);
+};
+
+window.logout = async function(){ await signOut(auth); window.location.href='index.html'; };
+window.openOffreModal = function(){ document.getElementById('modal-offre').classList.add('open'); };
+window.closeOffreModal = function(){ document.getElementById('modal-offre').classList.remove('open'); };
+window.closeOffreModalOutside = function(e){ if(e.target.id==='modal-offre') closeOffreModal(); };
+
+window.showPage = function(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+};
+</script>
+</body>
+</html>

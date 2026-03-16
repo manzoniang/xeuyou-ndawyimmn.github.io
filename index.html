@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XEUYOU NDAW-YI – Main d'Œuvre au Sénégal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --vert:#1B6B3A; --vert-clair:#2E9B58; --or:#F5A623; --or-clair:#FFD080;
+  --creme:#FDF6EC; --blanc:#fff; --texte:#1A1A2E; --gris:#6B7280; --gris-clair:#F3F4F6;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--texte);background:var(--blanc);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:2px solid var(--or);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--vert);}
+.logo span{color:var(--or);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;font-weight:500;color:var(--texte);font-size:.9rem;transition:color .2s;}
+.nav-links a:hover{color:var(--vert);}
+.nav-cta{background:var(--vert);color:white!important;padding:.5rem 1.3rem;border-radius:50px;font-weight:600!important;}
+.nav-cta:hover{background:var(--vert-clair)!important;}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0D4A25 0%,#1B6B3A 55%,#2E9B58 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;width:100%;gap:3rem;flex-wrap:wrap;}
+.hero-content{max-width:600px;}
+.badge{display:inline-block;background:rgba(245,166,35,.2);border:1px solid var(--or);color:var(--or-clair);font-size:.78rem;font-weight:700;padding:.4rem 1rem;border-radius:50px;letter-spacing:1px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .6s ease both;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:white;line-height:1.1;margin-bottom:1.5rem;animation:fadeUp .8s ease .1s both;}
+.hero h1 span{color:var(--or);}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:2.5rem;animation:fadeUp .8s ease .2s both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease .3s both;}
+.btn-primary{background:var(--or);color:var(--texte);padding:.9rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(245,166,35,.4);font-family:'DM Sans',sans-serif;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,.5);}
+.btn-outline{background:transparent;color:white;padding:.9rem 2rem;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:all .3s;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-outline:hover{border-color:white;background:rgba(255,255,255,.1);}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;animation:fadeUp 1s ease .4s both;}
+.stat-card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:1.4rem;text-align:center;color:white;min-width:120px;}
+.stat-card .num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--or);}
+.stat-card .lbl{font-size:.75rem;opacity:.8;margin-top:.3rem;}
+
+/* SECTION COMMONS */
+section{padding:80px 5%;}
+.stag{display:inline-block;background:var(--or-clair);color:var(--vert);font-size:.73rem;font-weight:700;padding:.3rem 1rem;border-radius:50px;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+.stitle{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;color:var(--texte);line-height:1.2;margin-bottom:.8rem;}
+.stitle span{color:var(--vert);}
+.ssub{font-size:1rem;color:var(--gris);max-width:580px;line-height:1.7;margin-bottom:3rem;}
+
+/* STEPS */
+.steps-sec{background:var(--creme);}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;counter-reset:step;}
+.step-card{background:white;border-radius:18px;padding:1.8rem 1.4rem;text-align:center;border:2px solid transparent;transition:all .3s;position:relative;overflow:hidden;}
+.step-card::before{counter-increment:step;content:counter(step);position:absolute;top:-8px;right:-8px;width:44px;height:44px;background:var(--or);border-radius:50%;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--texte);line-height:44px;text-align:center;}
+.step-card:hover{border-color:var(--vert);transform:translateY(-4px);box-shadow:0 12px 40px rgba(27,107,58,.12);}
+.step-icon{font-size:2.3rem;margin-bottom:1rem;}
+.step-title{font-weight:700;font-size:.95rem;margin-bottom:.5rem;color:var(--vert);}
+.step-desc{font-size:.84rem;color:var(--gris);line-height:1.6;}
+
+/* AUDIENCE */
+.audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:2rem;}
+.aud-card{border-radius:22px;padding:2.5rem;position:relative;overflow:hidden;transition:transform .3s;}
+.aud-card:hover{transform:translateY(-6px);}
+.aud-card.t{background:linear-gradient(135deg,#1B6B3A,#2E9B58);color:white;}
+.aud-card.e{background:linear-gradient(135deg,#F5A623,#FFD080);color:var(--texte);}
+.aud-card.p{background:linear-gradient(135deg,#2C3E50,#4A6572);color:white;}
+.aud-icon{font-size:2.8rem;margin-bottom:1.3rem;}
+.aud-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.8rem;}
+.aud-card p{font-size:.88rem;line-height:1.7;opacity:.9;margin-bottom:1.3rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{background:rgba(255,255,255,.25);padding:.25rem .75rem;border-radius:50px;font-size:.76rem;font-weight:500;}
+.aud-card.e .tag{background:rgba(0,0,0,.1);}
+
+/* FEATURES */
+.feat-sec{background:var(--gris-clair);}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;}
+.feat-item{background:white;border-radius:14px;padding:1.7rem;border-left:4px solid var(--vert);transition:all .3s;}
+.feat-item:nth-child(2){border-color:var(--or);}
+.feat-item:nth-child(3){border-color:#C0392B;}
+.feat-item:nth-child(4){border-color:#8E44AD;}
+.feat-item:nth-child(5){border-color:#1565C0;}
+.feat-item:nth-child(6){border-color:#00838F;}
+.feat-item:hover{box-shadow:0 8px 30px rgba(0,0,0,.08);transform:translateX(4px);}
+.feat-icon{font-size:1.9rem;margin-bottom:.9rem;}
+.feat-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;}
+.feat-desc{font-size:.84rem;color:var(--gris);line-height:1.6;}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:linear-gradient(135deg,#0D4A25,#1B6B3A);border-radius:24px;padding:2.5rem;width:90%;max-width:480px;max-height:90vh;overflow-y:auto;position:relative;border:1px solid rgba(255,255,255,.15);}
+.modal-close{position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.15);border:none;color:white;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:background .2s;}
+.modal-close:hover{background:rgba(255,255,255,.3);}
+.modal h2{font-family:'Playfair Display',serif;color:white;font-size:1.6rem;margin-bottom:.5rem;}
+.modal-sub{color:rgba(255,255,255,.75);font-size:.9rem;margin-bottom:1.5rem;}
+.tabs{display:flex;gap:.7rem;margin-bottom:1.5rem;}
+.tab-btn{flex:1;padding:.6rem;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.7);font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;font-size:.88rem;}
+.tab-btn.active{background:var(--or);border-color:var(--or);color:var(--texte);}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.82rem;color:rgba(255,255,255,.8);margin-bottom:.35rem;font-weight:500;}
+.fg input,.fg select,.fg textarea{width:100%;padding:.75rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:white;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .2s;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.35);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--or);}
+.fg select option{background:#1B6B3A;}
+.fg textarea{resize:vertical;min-height:70px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.submit-btn{width:100%;padding:.9rem;background:var(--or);color:var(--texte);border:none;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;margin-top:.3rem;}
+.submit-btn:hover{background:var(--or-clair);transform:translateY(-2px);}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.msg-error{background:rgba(192,57,43,.3);border:1px solid rgba(192,57,43,.5);color:#FFB3AD;padding:.7rem 1rem;border-radius:10px;font-size:.85rem;margin-bottom:1rem;display:none;}
+.msg-success{background:rgba(46,155,88,.3);border:1px solid rgba(46,155,88,.5);color:#A8F0C3;padding:.7rem 1rem;border-radius:10px;font-size:.85rem;margin-bottom:1rem;display:none;}
+.switch-link{text-align:center;margin-top:1rem;color:rgba(255,255,255,.7);font-size:.85rem;}
+.switch-link a{color:var(--or);cursor:pointer;font-weight:600;}
+
+/* FOOTER */
+footer{background:#0D1B12;color:rgba(255,255,255,.65);padding:50px 5% 30px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo{font-size:1.6rem;color:var(--vert-clair);}
+.footer-brand p{margin-top:.9rem;font-size:.88rem;line-height:1.7;}
+footer h5{color:white;font-weight:600;margin-bottom:1rem;}
+footer ul{list-style:none;}
+footer ul li{margin-bottom:.5rem;}
+footer ul li a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.88rem;transition:color .2s;}
+footer ul li a:hover{color:var(--or);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:.83rem;flex-wrap:wrap;gap:.5rem;}
+.footer-bottom a{color:var(--or);text-decoration:none;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:all .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:768px){
+  .nav-links li:not(:last-child){display:none;}
+  .stats-grid{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+  .fg-row{grid-template-columns:1fr;}
+}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">XEUYOU <span>NDAW-YI</span></div>
+  <ul class="nav-links">
+    <li><a href="#steps">Comment ça marche</a></li>
+    <li><a href="#audience">Pour qui</a></li>
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#" onclick="openModal('login')" style="color:var(--vert);font-weight:600;">Connexion</a></li>
+    <li><a href="#" onclick="openModal('register')" class="nav-cta">S'inscrire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="badge">🇸🇳 Projet XEUYOU · Sénégal Digital</div>
+      <h1>La <span>main d'œuvre</span> qualifiée, à portée de main</h1>
+      <p>Connectez-vous avec des travailleurs vérifiés ou trouvez un emploi adapté à vos compétences. BTP, Agriculture, Services — partout au Sénégal.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openModal('register-travailleur')">👷 Je cherche du travail</button>
+        <button class="btn-outline" onclick="openModal('register-employeur')">🏢 Je cherche un profil</button>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">3</div><div class="lbl">Secteurs couverts</div></div>
+      <div class="stat-card"><div class="num">24h</div><div class="lbl">Délai de mise en relation</div></div>
+      <div class="stat-card"><div class="num">1 clic</div><div class="lbl">Pour postuler</div></div>
+      <div class="stat-card"><div class="num">100%</div><div class="lbl">Gratuit au départ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps-sec" id="steps">
+  <div class="reveal">
+    <div class="stag">📋 Processus</div>
+    <h2 class="stitle">Comment ça <span>marche</span> ?</h2>
+    <p class="ssub">Un parcours simple et rapide, conçu pour le marché sénégalais.</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card"><div class="step-icon">👤</div><div class="step-title">Créer un profil</div><div class="step-desc">Compétences, expériences et disponibilité en quelques minutes.</div></div>
+    <div class="step-card"><div class="step-icon">📋</div><div class="step-title">Publier une offre</div><div class="step-desc">L'employeur publie avec secteur et localisation.</div></div>
+    <div class="step-card"><div class="step-icon">🔍</div><div class="step-title">Rechercher & Filtrer</div><div class="step-desc">Par secteur (BTP, Agriculture, Services) et par région.</div></div>
+    <div class="step-card"><div class="step-icon">⚡</div><div class="step-title">Postuler en 1 clic</div><div class="step-desc">Profil envoyé automatiquement au recruteur.</div></div>
+    <div class="step-card"><div class="step-icon">💬</div><div class="step-title">Chat & Embauche</div><div class="step-desc">Contact direct via le chat intégré en 24h.</div></div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="audience">
+  <div class="reveal">
+    <div class="stag">👥 Segments</div>
+    <h2 class="stitle">Pour <span>qui</span> ?</h2>
+    <p class="ssub">Trois types d'utilisateurs, une seule plateforme.</p>
+  </div>
+  <div class="audience-grid reveal">
+    <div class="aud-card t">
+      <div class="aud-icon">🔨</div>
+      <h3>Travailleurs qualifiés</h3>
+      <p>Créez votre profil et trouvez des opportunités adaptées à vos compétences dans tout le Sénégal.</p>
+      <div class="tags"><span class="tag">Maçons</span><span class="tag">Électriciens</span><span class="tag">Plombiers</span><span class="tag">Chauffeurs</span><span class="tag">Cuisiniers</span></div>
+    </div>
+    <div class="aud-card e">
+      <div class="aud-icon">🏢</div>
+      <h3>Entreprises & Exploitations</h3>
+      <p>Publiez vos offres et accédez à une main d'œuvre qualifiée avec un tableau de bord simple.</p>
+      <div class="tags"><span class="tag">BTP</span><span class="tag">Agriculture</span><span class="tag">Transport</span><span class="tag">Restauration</span></div>
+    </div>
+    <div class="aud-card p">
+      <div class="aud-icon">🏠</div>
+      <h3>Particuliers</h3>
+      <p>Trouvez des profils fiables et vérifiés pour vos besoins à domicile.</p>
+      <div class="tags"><span class="tag">Ménage</span><span class="tag">Garde d'enfants</span><span class="tag">Baby-sitters</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-sec" id="features">
+  <div class="reveal">
+    <div class="stag">⚙️ MVP</div>
+    <h2 class="stitle">Fonctionnalités <span>essentielles</span></h2>
+    <p class="ssub">Un produit centré sur l'efficacité et la simplicité.</p>
+  </div>
+  <div class="feat-grid reveal">
+    <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-title">Inscription & Profil</div><div class="feat-desc">Création rapide avec compétences, expériences et disponibilité. Profils vérifiés.</div></div>
+    <div class="feat-item"><div class="feat-icon">🔍</div><div class="feat-title">Recherche & Filtres</div><div class="feat-desc">Par secteur (BTP, Agriculture, Services) et par région du Sénégal.</div></div>
+    <div class="feat-item"><div class="feat-icon">⚡</div><div class="feat-title">Postuler en 1 clic</div><div class="feat-desc">Envoi automatique du profil au recruteur avec notification instantanée.</div></div>
+    <div class="feat-item"><div class="feat-icon">💬</div><div class="feat-title">Chat Intégré</div><div class="feat-desc">Communication directe employeur-candidat. Délai moyen 24h.</div></div>
+    <div class="feat-item"><div class="feat-icon">📊</div><div class="feat-title">Tableau de bord Admin</div><div class="feat-desc">Gestion centralisée de tous les inscrits, offres et candidatures.</div></div>
+    <div class="feat-item"><div class="feat-icon">🌐</div><div class="feat-title">Web & Mobile</div><div class="feat-desc">Application Android + site web. Accessible partout au Sénégal.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#0D4A25,#1B6B3A);text-align:center;padding:80px 5%;">
+  <div class="reveal">
+    <h2 style="font-family:'Playfair Display',serif;color:white;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;">Prêt à rejoindre <span style="color:var(--or)">XEUYOU NDAW-YI</span> ?</h2>
+    <p style="color:rgba(255,255,255,.8);font-size:1rem;margin-bottom:2.5rem;">Inscription gratuite. Mise en relation en 24h. Profils vérifiés.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-primary" onclick="openModal('register-travailleur')">👷 Je suis travailleur</button>
+      <button class="btn-outline" onclick="openModal('register-employeur')">🏢 Je suis employeur</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">XEUYOU <span style="color:var(--or)">NDAW-YI</span></div>
+      <p>La plateforme digitale qui connecte travailleurs qualifiés et employeurs au Sénégal.</p>
+    </div>
+    <div>
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#steps">Comment ça marche</a></li>
+        <li><a href="#audience">Pour qui</a></li>
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="app.html">Plateforme</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Secteurs</h5>
+      <ul>
+        <li><a href="#">BTP & Construction</a></li>
+        <li><a href="#">Agriculture</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Domicile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">📧 contact@xeuyou.sn</a></li>
+        <li><a href="#">📱 +221 77 000 00 00</a></li>
+        <li><a href="#">📍 Dakar, Sénégal</a></li>
+        <li><a href="admin.html">🔒 Admin</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 XEUYOU NDAW-YI — Projet académique</span>
+    <span><a href="admin.html">Tableau de bord admin</a></span>
+  </div>
+</footer>
+
+<!-- MODAL INSCRIPTION / CONNEXION -->
+<div class="modal-bg" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modal-title">Inscription</h2>
+    <p class="modal-sub" id="modal-sub">Rejoignez XEUYOU NDAW-YI gratuitement</p>
+    <div class="msg-error" id="msg-error"></div>
+    <div class="msg-success" id="msg-success"></div>
+
+    <!-- TABS -->
+    <div class="tabs" id="reg-tabs">
+      <button class="tab-btn active" id="tab-t" onclick="switchRegTab('travailleur')">👷 Travailleur</button>
+      <button class="tab-btn" id="tab-e" onclick="switchRegTab('employeur')">🏢 Employeur</button>
+    </div>
+
+    <!-- FORM TRAVAILLEUR -->
+    <div id="form-t">
+      <div class="fg-row">
+        <div class="fg"><label>Prénom</label><input id="t-prenom" type="text" placeholder="Moussa"></div>
+        <div class="fg"><label>Nom</label><input id="t-nom" type="text" placeholder="Diallo"></div>
+      </div>
+      <div class="fg"><label>Email</label><input id="t-email" type="email" placeholder="moussa@email.com"></div>
+      <div class="fg"><label>Mot de passe</label><input id="t-pass" type="password" placeholder="Minimum 6 caractères"></div>
+      <div class="fg"><label>Téléphone (WhatsApp)</label><input id="t-tel" type="tel" placeholder="+221 77 000 00 00"></div>
+      <div class="fg"><label>Compétence principale</label>
+        <select id="t-competence">
+          <option value="">Sélectionner...</option>
+          <option>Maçon / Bâtiment</option><option>Électricien</option><option>Plombier</option>
+          <option>Charpentier</option><option>Chauffeur</option><option>Cuisinier / Restauration</option>
+          <option>Ouvrier agricole</option><option>Ménage / Nettoyage</option><option>Garde d'enfants / Baby-sitter</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label>Région</label>
+        <select id="t-region">
+          <option value="">Sélectionner...</option>
+          <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option>
+          <option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option><option>Matam</option><option>Autre région</option>
+        </select>
+      </div>
+      <div class="fg"><label>Description courte</label><textarea id="t-desc" placeholder="Décrivez brièvement votre expérience..."></textarea></div>
+      <button class="submit-btn" id="btn-t" onclick="registerUser('travailleur')">Créer mon profil →</button>
+    </div>
+
+    <!-- FORM EMPLOYEUR -->
+    <div id="form-e" style="display:none;">
+      <div class="fg"><label>Nom de l'entreprise</label><input id="e-nom" type="text" placeholder="BTP Sénégal SARL"></div>
+      <div class="fg"><label>Email</label><input id="e-email" type="email" placeholder="contact@entreprise.sn"></div>
+      <div class="fg"><label>Mot de passe</label><input id="e-pass" type="password" placeholder="Minimum 6 caractères"></div>
+      <div class="fg"><label>Téléphone</label><input id="e-tel" type="tel" placeholder="+221 33 000 00 00"></div>
+      <div class="fg"><label>Secteur d'activité</label>
+        <select id="e-secteur">
+          <option value="">Sélectionner...</option>
+          <option>BTP / Construction</option><option>Agriculture / Élevage</option><option>Restauration / Hôtellerie</option>
+          <option>Transport / Logistique</option><option>Services à domicile</option><option>Nettoyage / Entretien</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label>Région</label>
+        <select id="e-region">
+          <option value="">Sélectionner...</option>
+          <option>Dakar</option><option>Thiès</option><option>Saint-Louis</option><option>Diourbel</option>
+          <option>Kaolack</option><option>Ziguinchor</option><option>Tambacounda</option><option>Toutes régions</option>
+        </select>
+      </div>
+      <button class="submit-btn" id="btn-e" onclick="registerUser('employeur')">Créer mon compte →</button>
+    </div>
+
+    <!-- FORM LOGIN -->
+    <div id="form-login" style="display:none;">
+      <div class="fg"><label>Email</label><input id="l-email" type="email" placeholder="votre@email.com"></div>
+      <div class="fg"><label>Mot de passe</label><input id="l-pass" type="password" placeholder="Votre mot de passe"></div>
+      <button class="submit-btn" onclick="loginUser()">Se connecter →</button>
+      <div class="switch-link">Pas encore inscrit ? <a onclick="openModal('register')">Créer un compte</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ════════════════════════════════════════════════
+// ⚠️  REMPLACEZ PAR VOTRE CONFIG FIREBASE ICI ⚠️
+// ════════════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "VOTRE_API_KEY",
+  authDomain: "VOTRE_PROJECT.firebaseapp.com",
+  projectId: "VOTRE_PROJECT_ID",
+  storageBucket: "VOTRE_PROJECT.appspot.com",
+  messagingSenderId: "VOTRE_SENDER_ID",
+  appId: "VOTRE_APP_ID"
+};
+// ════════════════════════════════════════════════
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window._auth = auth;
+window._db = db;
+
+window.registerUser = async function(role) {
+  const btn = document.getElementById('btn-' + (role==='travailleur'?'t':'e'));
+  btn.disabled = true; btn.textContent = 'Inscription...';
+  clearMessages();
+  try {
+    let email, pass, data;
+    if(role==='travailleur'){
+      email = document.getElementById('t-email').value.trim();
+      pass = document.getElementById('t-pass').value;
+      data = {
+        role:'travailleur',
+        prenom: document.getElementById('t-prenom').value.trim(),
+        nom: document.getElementById('t-nom').value.trim(),
+        tel: document.getElementById('t-tel').value.trim(),
+        competence: document.getElementById('t-competence').value,
+        region: document.getElementById('t-region').value,
+        description: document.getElementById('t-desc').value.trim(),
+        email, createdAt: serverTimestamp(), actif: true
+      };
+    } else {
+      email = document.getElementById('e-email').value.trim();
+      pass = document.getElementById('e-pass').value;
+      data = {
+        role:'employeur',
+        nom: document.getElementById('e-nom').value.trim(),
+        tel: document.getElementById('e-tel').value.trim(),
+        secteur: document.getElementById('e-secteur').value,
+        region: document.getElementById('e-region').value,
+        email, createdAt: serverTimestamp(), actif: true
+      };
+    }
+    if(!email||!pass){throw {message:'Email et mot de passe requis.'};}
+    if(pass.length<6){throw {message:'Le mot de passe doit avoir au moins 6 caractères.'};}
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(doc(db,'users', cred.user.uid), data);
+    showSuccess('✅ Compte créé ! Redirection vers la plateforme...');
+    setTimeout(()=>{ window.location.href='app.html'; }, 1500);
+  } catch(e){
+    showError(e.message || 'Erreur lors de l\'inscription.');
+    btn.disabled=false;
+    btn.textContent = role==='travailleur'?'Créer mon profil →':'Créer mon compte →';
+  }
+};
+
+window.loginUser = async function() {
+  clearMessages();
+  const email = document.getElementById('l-email').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    showSuccess('✅ Connexion réussie ! Redirection...');
+    setTimeout(()=>{ window.location.href='app.html'; }, 1000);
+  } catch(e){
+    showError('Email ou mot de passe incorrect.');
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  const nav = document.querySelector('.nav-links');
+  if(user && nav){
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="app.html" style="color:var(--vert-clair);font-weight:600;">Mon espace →</a>`;
+    nav.insertBefore(li, nav.lastElementChild);
+  }
+});
+</script>
+
+<script>
+let currentRegTab = 'travailleur';
+
+function openModal(type){
+  const m = document.getElementById('modal');
+  const tabs = document.getElementById('reg-tabs');
+  const formT = document.getElementById('form-t');
+  const formE = document.getElementById('form-e');
+  const formL = document.getElementById('form-login');
+  clearMessages();
+  if(type==='login'){
+    document.getElementById('modal-title').textContent='Connexion';
+    document.getElementById('modal-sub').textContent='Accédez à votre espace';
+    tabs.style.display='none'; formT.style.display='none'; formE.style.display='none'; formL.style.display='block';
+  } else {
+    document.getElementById('modal-title').textContent='Inscription gratuite';
+    document.getElementById('modal-sub').textContent='Rejoignez XEUYOU NDAW-YI en quelques minutes';
+    tabs.style.display='flex'; formL.style.display='none';
+    if(type==='register-employeur'){ switchRegTab('employeur'); }
+    else { switchRegTab('travailleur'); }
+  }
+  m.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e){ if(e.target.id==='modal') closeModal(); }
+
+function switchRegTab(tab){
+  currentRegTab=tab;
+  document.getElementById('form-t').style.display = tab==='travailleur'?'block':'none';
+  document.getElementById('form-e').style.display = tab==='employeur'?'block':'none';
+  document.getElementById('tab-t').classList.toggle('active', tab==='travailleur');
+  document.getElementById('tab-e').classList.toggle('active', tab==='employeur');
+}
+
+function showError(msg){ const el=document.getElementById('msg-error'); el.textContent=msg; el.style.display='block'; }
+function showSuccess(msg){ const el=document.getElementById('msg-success'); el.textContent=msg; el.style.display='block'; }
+function clearMessages(){ document.getElementById('msg-error').style.display='none'; document.getElementById('msg-success').style.display='none'; }
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// Open modal from URL hash
+if(window.location.hash==='#inscription') openModal('register');
+</script>
+</body>
+</html>
