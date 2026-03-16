@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin – XEUYOU NDAW-YI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#1B6B3A;--vert-clair:#2E9B58;--or:#F5A623;--rouge:#C0392B;--texte:#1A1A2E;--gris:#6B7280;--gris-clair:#F3F4F6;--blanc:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:#F0F4F1;color:var(--texte);}
+
+/* TOPBAR */
+.topbar{background:linear-gradient(135deg,#0D4A25,#1B6B3A);padding:0 3%;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:white;text-decoration:none;}
+.logo span{color:var(--or);}
+.admin-badge{background:rgba(245,166,35,.25);border:1px solid var(--or);color:var(--or);font-size:.78rem;font-weight:700;padding:.3rem .8rem;border-radius:50px;}
+.topbar-right{display:flex;align-items:center;gap:1rem;}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D4A25,#1B6B3A);}
+.login-card{background:white;border-radius:24px;padding:3rem;width:90%;max-width:400px;text-align:center;}
+.login-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--vert);margin-bottom:.3rem;}
+.login-logo span{color:var(--or);}
+.login-sub{color:var(--gris);font-size:.88rem;margin-bottom:2rem;}
+.fg{margin-bottom:1rem;text-align:left;}
+.fg label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.35rem;}
+.fg input{width:100%;padding:.75rem 1rem;border-radius:10px;border:1px solid #E5E7EB;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .2s;}
+.fg input:focus{border-color:var(--vert);}
+.btn-login{width:100%;padding:.9rem;background:var(--vert);color:white;border:none;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;}
+.btn-login:hover{background:var(--vert-clair);}
+.login-error{background:#FFEBEE;color:#C62828;border:1px solid #EF9A9A;padding:.7rem 1rem;border-radius:10px;font-size:.84rem;margin-bottom:1rem;display:none;text-align:left;}
+.login-hint{margin-top:1rem;font-size:.78rem;color:var(--gris);background:var(--gris-clair);padding:.7rem;border-radius:8px;}
+
+/* DASHBOARD */
+.dashboard{display:none;}
+.main{max-width:1200px;margin:0 auto;padding:2rem 3%;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.stat-box{background:white;border-radius:16px;padding:1.5rem;text-align:center;border-top:4px solid var(--vert);transition:transform .2s;}
+.stat-box:hover{transform:translateY(-3px);}
+.stat-box:nth-child(2){border-color:var(--or);}
+.stat-box:nth-child(3){border-color:#1565C0;}
+.stat-box:nth-child(4){border-color:var(--rouge);}
+.stat-box:nth-child(5){border-color:#8E44AD;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--vert);}
+.stat-box:nth-child(2) .stat-num{color:var(--or);}
+.stat-box:nth-child(3) .stat-num{color:#1565C0;}
+.stat-box:nth-child(4) .stat-num{color:var(--rouge);}
+.stat-box:nth-child(5) .stat-num{color:#8E44AD;}
+.stat-lbl{font-size:.82rem;color:var(--gris);margin-top:.4rem;font-weight:500;}
+
+/* TABS */
+.tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;background:white;padding:.5rem;border-radius:12px;width:fit-content;}
+.tab{padding:.5rem 1.2rem;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.88rem;color:var(--gris);transition:all .2s;background:none;}
+.tab.active{background:var(--vert);color:white;}
+
+/* TABLE */
+.table-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #E5E7EB;}
+.table-header{padding:1.2rem 1.5rem;border-bottom:1px solid #E5E7EB;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.table-title{font-weight:700;font-size:1rem;}
+.search-bar{padding:.5rem 1rem;border-radius:50px;border:1px solid #E5E7EB;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;min-width:220px;transition:border .2s;}
+.search-bar:focus{border-color:var(--vert);}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--gris-clair);padding:.8rem 1rem;text-align:left;font-size:.78rem;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;}
+td{padding:.85rem 1rem;border-bottom:1px solid #F3F4F6;font-size:.88rem;vertical-align:middle;}
+tr:hover td{background:#FAFAFA;}
+.role-badge{padding:.2rem .7rem;border-radius:50px;font-size:.75rem;font-weight:700;}
+.role-travailleur{background:#E8F5E9;color:var(--vert);}
+.role-employeur{background:#FFF3E0;color:#E67E22;}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:.4rem;}
+.status-dot.actif{background:#2E9B58;}
+.status-dot.inactif{background:#EF5350;}
+.action-btn{padding:.3rem .7rem;border-radius:6px;border:none;cursor:pointer;font-size:.77rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-del{background:#FFEBEE;color:var(--rouge);}
+.btn-del:hover{background:var(--rouge);color:white;}
+.btn-view{background:#E8F5E9;color:var(--vert);}
+.btn-view:hover{background:var(--vert);color:white;}
+
+/* LOADING */
+.loading{text-align:center;padding:3rem;color:var(--gris);}
+.spinner{width:32px;height:32px;border:3px solid #E5E7EB;border-top-color:var(--vert);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.section-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;color:var(--texte);}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:#1A1A2E;color:white;padding:.8rem 1.5rem;border-radius:12px;font-size:.88rem;z-index:999;transform:translateY(100px);opacity:0;transition:all .3s;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* MODAL DETAIL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:white;border-radius:20px;padding:2rem;width:90%;max-width:500px;max-height:80vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--gris-clair);border:none;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;color:var(--vert);}
+.detail-row{display:grid;grid-template-columns:130px 1fr;gap:.5rem;padding:.6rem 0;border-bottom:1px solid #F3F4F6;font-size:.88rem;}
+.detail-lbl{font-weight:600;color:var(--gris);}
+
+@media(max-width:768px){
+  table{display:none;}
+  .card-list{display:block;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-view" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">XEUYOU <span>NDAW-YI</span></div>
+    <div class="login-sub">🔒 Tableau de bord administrateur</div>
+    <div class="login-error" id="login-error"></div>
+    <div class="fg"><label>Email admin</label><input id="admin-email" type="email" placeholder="admin@xeuyou.sn"></div>
+    <div class="fg"><label>Mot de passe</label><input id="admin-pass" type="password" placeholder="••••••••"></div>
+    <button class="btn-login" onclick="adminLogin()">Accéder au dashboard →</button>
+    <div class="login-hint">ℹ️ Connectez-vous avec le compte admin créé dans Firebase Authentication.</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard-view">
+  <div class="topbar">
+    <a href="index.html" class="logo">XEUYOU <span>NDAW-YI</span></a>
+    <div class="topbar-right">
+      <span class="admin-badge">🔒 Admin</span>
+      <button style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:white;padding:.4rem 1rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;" onclick="adminLogout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- STATS -->
+    <div class="loading" id="loading-main"><div class="spinner"></div>Chargement des données...</div>
+    <div id="dashboard-content" style="display:none;">
+      <h2 class="section-title" style="margin-top:.5rem;">📊 Vue d'ensemble</h2>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-num" id="stat-total">—</div><div class="stat-lbl">Total inscrits</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-trav">—</div><div class="stat-lbl">Travailleurs</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-emp">—</div><div class="stat-lbl">Employeurs</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-offres">—</div><div class="stat-lbl">Offres publiées</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-convs">—</div><div class="stat-lbl">Conversations</div></div>
+      </div>
+
+      <!-- USERS TABLE -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:1rem;">
+        <h2 class="section-title" style="margin:0;">👥 Utilisateurs inscrits</h2>
+        <button style="background:var(--vert);color:white;border:none;padding:.5rem 1.2rem;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;" onclick="exportCSV()">⬇ Exporter CSV</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="filterUsers('all',this)">Tous</button>
+        <button class="tab" onclick="filterUsers('travailleur',this)">Travailleurs</button>
+        <button class="tab" onclick="filterUsers('employeur',this)">Employeurs</button>
+      </div>
+      <div class="table-card">
+        <div class="table-header">
+          <span class="table-title" id="user-count">— utilisateurs</span>
+          <input class="search-bar" placeholder="🔍 Rechercher..." oninput="searchUsers(this.value)">
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom</th><th>Rôle</th><th>Email</th><th>Compétence / Secteur</th><th>Région</th><th>Inscrit le</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- OFFRES TABLE -->
+      <h2 class="section-title" style="margin-top:2.5rem;">📋 Offres d'emploi publiées</h2>
+      <div class="table-card">
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Titre</th><th>Secteur</th><th>Région</th><th>Contact</th><th>Publiée le</th></tr>
+            </thead>
+            <tbody id="offres-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-offres" id="empty-offres" style="display:none;text-align:center;padding:2rem;color:var(--gris);font-size:.88rem;">Aucune offre publiée.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal-bg" id="modal-detail" onclick="if(event.target.id==='modal-detail')closeDetail()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDetail()">✕</button>
+    <h3 id="detail-title">Détail utilisateur</h3>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, deleteDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ⚠️ REMPLACEZ PAR VOTRE CONFIG FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyBueioeFeaDLAjbax0HS6CZgP_wGzCM0js",
+  authDomain: "xeuyou-ndaw-yi.firebaseapp.com",
+  projectId: "xeuyou-ndaw-yi",
+  storageBucket: "xeuyou-ndaw-yi.firebasestorage.app",
+  messagingSenderId: "535923832269",
+  appId: "1:535923832269:web:9977ed0ed170dde63f4084"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let allUsers = [];
+let filteredUsers = [];
+let currentFilter = 'all';
+
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
+function formatDate(ts){ return ts?new Date(ts.seconds*1000).toLocaleDateString('fr-FR'):'—'; }
+
+onAuthStateChanged(auth, user=>{
+  if(user){ showDashboard(); loadAll(); }
+  else { showLogin(); }
+});
+
+window.adminLogin = async function(){
+  const email=document.getElementById('admin-email').value.trim();
+  const pass=document.getElementById('admin-pass').value;
+  const err=document.getElementById('login-error');
+  err.style.display='none';
+  try{
+    await signInWithEmailAndPassword(auth,email,pass);
+  } catch(e){
+    err.textContent='Email ou mot de passe incorrect.';
+    err.style.display='block';
+  }
+};
+
+window.adminLogout = async function(){ await signOut(auth); };
+
+function showLogin(){ document.getElementById('login-view').style.display='flex'; document.getElementById('dashboard-view').style.display='none'; }
+function showDashboard(){ document.getElementById('login-view').style.display='none'; document.getElementById('dashboard-view').style.display='block'; }
+
+async function loadAll(){
+  const [usersSnap, offresSnap, convsSnap] = await Promise.all([
+    getDocs(collection(db,'users')),
+    getDocs(collection(db,'offres')),
+    getDocs(collection(db,'conversations'))
+  ]);
+  allUsers = usersSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const offres = offresSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const convs = convsSnap.docs.length;
+  const travs = allUsers.filter(u=>u.role==='travailleur').length;
+  const emps = allUsers.filter(u=>u.role==='employeur').length;
+
+  document.getElementById('stat-total').textContent = allUsers.length;
+  document.getElementById('stat-trav').textContent = travs;
+  document.getElementById('stat-emp').textContent = emps;
+  document.getElementById('stat-offres').textContent = offres.length;
+  document.getElementById('stat-convs').textContent = convs;
+
+  filteredUsers = allUsers;
+  renderUsers(filteredUsers);
+  renderOffres(offres);
+
+  document.getElementById('loading-main').style.display='none';
+  document.getElementById('dashboard-content').style.display='block';
+}
+
+function renderUsers(list){
+  document.getElementById('user-count').textContent = list.length+' utilisateur'+(list.length>1?'s':'');
+  document.getElementById('users-tbody').innerHTML = list.map(u=>`
+    <tr>
+      <td><strong>${u.prenom?u.prenom+' '+u.nom:u.nom||'—'}</strong></td>
+      <td><span class="role-badge role-${u.role||'travailleur'}">${u.role||'—'}</span></td>
+      <td style="color:var(--gris);">${u.email||'—'}</td>
+      <td>${u.competence||u.secteur||'—'}</td>
+      <td>📍 ${u.region||'—'}</td>
+      <td>${formatDate(u.createdAt)}</td>
+      <td style="display:flex;gap:.4rem;">
+        <button class="action-btn btn-view" onclick="viewUser('${u.id}')">👁 Voir</button>
+        <button class="action-btn btn-del" onclick="deleteUser('${u.id}')">🗑</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--gris);padding:2rem;">Aucun utilisateur.</td></tr>';
+}
+
+function renderOffres(offres){
+  const tbody=document.getElementById('offres-tbody');
+  if(!offres.length){ document.getElementById('empty-offres').style.display='block'; tbody.innerHTML=''; return; }
+  tbody.innerHTML = offres.map(o=>`
+    <tr>
+      <td><strong>${o.titre||'—'}</strong></td>
+      <td><span class="role-badge role-employeur">${o.secteur||'—'}</span></td>
+      <td>📍 ${o.region||'—'}</td>
+      <td>${o.tel||'—'}</td>
+      <td>${formatDate(o.createdAt)}</td>
+    </tr>
+  `).join('');
+}
+
+window.filterUsers = function(role, btn){
+  currentFilter=role;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  filteredUsers = role==='all'?allUsers:allUsers.filter(u=>u.role===role);
+  renderUsers(filteredUsers);
+};
+
+window.searchUsers = function(q){
+  const s=q.toLowerCase();
+  const base=currentFilter==='all'?allUsers:allUsers.filter(u=>u.role===currentFilter);
+  filteredUsers=s?base.filter(u=>((u.prenom||'')+(u.nom||'')+(u.email||'')+(u.competence||'')+(u.secteur||'')).toLowerCase().includes(s)):base;
+  renderUsers(filteredUsers);
+};
+
+window.viewUser = async function(uid){
+  const snap = await getDoc(doc(db,'users',uid));
+  if(!snap.exists()){ toast('Introuvable'); return; }
+  const d=snap.data();
+  const fields = d.role==='travailleur'
+    ? [['Prénom',d.prenom||'—'],['Nom',d.nom||'—'],['Email',d.email||'—'],['Téléphone',d.tel||'—'],['Compétence',d.competence||'—'],['Région',d.region||'—'],['Description',d.description||'—'],['Inscrit le',formatDate(d.createdAt)]]
+    : [['Entreprise',d.nom||'—'],['Email',d.email||'—'],['Téléphone',d.tel||'—'],['Secteur',d.secteur||'—'],['Région',d.region||'—'],['Inscrit le',formatDate(d.createdAt)]];
+  document.getElementById('detail-title').textContent=(d.role==='travailleur'?'👷 ':' 🏢 ')+(d.prenom?d.prenom+' '+d.nom:d.nom||'Utilisateur');
+  document.getElementById('detail-content').innerHTML=fields.map(([l,v])=>`<div class="detail-row"><span class="detail-lbl">${l}</span><span>${v}</span></div>`).join('');
+  document.getElementById('modal-detail').classList.add('open');
+};
+
+window.closeDetail = function(){ document.getElementById('modal-detail').classList.remove('open'); };
+
+window.deleteUser = async function(uid){
+  if(!confirm('Supprimer cet utilisateur ?')) return;
+  try{
+    await deleteDoc(doc(db,'users',uid));
+    allUsers = allUsers.filter(u=>u.id!==uid);
+    filteredUsers = filteredUsers.filter(u=>u.id!==uid);
+    renderUsers(filteredUsers);
+    document.getElementById('stat-total').textContent=allUsers.length;
+    toast('✅ Utilisateur supprimé');
+  } catch(e){ toast('❌ Erreur : '+e.message); }
+};
+
+window.exportCSV = function(){
+  const headers=['Nom','Rôle','Email','Compétence/Secteur','Région','Date inscription'];
+  const rows=allUsers.map(u=>[
+    u.prenom?`${u.prenom} ${u.nom||''}`:u.nom||'',
+    u.role||'',u.email||'',u.competence||u.secteur||'',u.region||'',formatDate(u.createdAt)
+  ]);
+  const csv=[headers,...rows].map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='xeuyou-inscrits.csv';
+  a.click();
+  toast('✅ Export CSV téléchargé');
+};
+</script>
+</body>
+</html>
